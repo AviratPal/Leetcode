@@ -1,24 +1,20 @@
 from collections import deque
-class Solution(object):
-    def validPath(self, n, edges, source, destination):
-        adj=[[] for _ in range(n)]
+class Solution:
+    def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
+        graph=[[] for _ in range(n)]
         for u,v in edges:
-            adj[u].append(v)
-            adj[v].append(u)
-        queue=deque()
-        visited=[0]*n
-        queue.append(source)
-        visited[source]=1
+            graph[u].append(v)
+            graph[v].append(u)
+        queue=deque([source])
+        visited=set()
+        visited.add(source)
         while queue:
             node=queue.popleft()
             if node==destination:
                 return True
-            for neighbour in adj[node]:
-                if visited[neighbour]==0:
+            for neighbour in graph[node]:
+                if neighbour not in visited:
+                    visited.add(neighbour)
                     queue.append(neighbour)
-                    visited[neighbour]=1
-        return False        
-
-        
-       
+        return False                    
         
